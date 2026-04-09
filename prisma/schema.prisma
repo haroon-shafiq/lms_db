@@ -1,0 +1,89 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student {
+  id Int @id @default(autoincrement()) 
+  name String 
+  email String @unique
+  gender String 
+  student_teacher StudentTeacher[]
+  enrollment Enrollment[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+} 
+
+model Teacher{
+  id Int @id @default(autoincrement()) 
+  name String 
+  email String @unique
+  gender String 
+  subject String 
+  classes Class[]
+  student_teacher StudentTeacher[]
+  teaching Teaching[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Class{
+  id Int @id @default(autoincrement())  
+  name String @unique
+  Teacher Teacher @relation(fields: [teacher_id], references: [id])
+  teacher_id Int 
+  Course Course[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Course{
+  id Int @id @default(autoincrement()) 
+  name String
+  Class Class @relation(fields: [class_id], references: [id])
+  class_id Int
+  enrollment Enrollment[]
+  teaching Teaching[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Enrollment {
+  id Int @id @default(autoincrement()) 
+  Student Student @relation(fields: [student_id], references: [id])
+  student_id Int 
+  Course Course @relation(fields: [course_id], references: [id])
+  course_id Int
+  assignedAt DateTime @default(now())
+  @@unique([student_id, course_id])
+}
+
+model StudentTeacher {
+  id Int @id @default(autoincrement()) 
+  Student Student @relation(fields: [student_id], references: [id]) 
+  student_id Int 
+  Teacher Teacher @relation(fields: [teacher_id], references: [id])
+  teacher_id Int
+  assignedAt DateTime @default(now())
+  @@unique([student_id, teacher_id])
+}
+
+model Teaching {
+  id Int @id @default(autoincrement()) 
+  Teacher Teacher @relation(fields: [teacher_id], references: [id])
+  teacher_id Int 
+  Course Course @relation(fields: [course_id], references: [id])
+  course_id Int
+  assignedAt DateTime @default(now())
+  @@unique([teacher_id, course_id])
+}
+
