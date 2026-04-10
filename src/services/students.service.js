@@ -1,8 +1,13 @@
 import prisma from "../config/prisma.js";
 
 const createStudent = async (data) => {
+    const { name, email, gender } = data;
     return await prisma.student.create({
-        data
+        data: {
+            name,
+            email,
+            gender
+        }
     })
 }
 
@@ -16,17 +21,17 @@ const getStudentById = async (id) => {
     })
 }
 
-const updateStudent = async (id,data) => {
+const updateStudent = async (id, data) => {
     return await prisma.student.update({
-        where:{id},
+        where: { id },
         data
     })
 }
 
 const deleteStudent = async (id) => {
     return await prisma.student.delete({
-        where:{id:Number(id)}
+        where: { id: Number(id) }
     })
 }
 
-export {createStudent,getAllStudents,getStudentById,updateStudent,deleteStudent}
+export { createStudent, getAllStudents, getStudentById, updateStudent, deleteStudent }
