@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createTeaching, getAllTeachings, deleteTeaching } from "../controllers/Teachings.controller.js";
+import { createTeaching, getAllTeachings, deleteTeaching } from "../controllers/teachings.controller.js";
 const router = Router();
 
 router.post("/", createTeaching);
