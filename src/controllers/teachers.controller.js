@@ -1,5 +1,5 @@
 import * as TeacherService from "../services/teachers.service.js";
-import asyncHandler from "../middlewares/asyncHandler.js";
+import asyncHandler from "../../utils/asyncHandler.js";
 import { successResponse, errorResponse } from "../../utils/apiResponse.js";
 
 const createTeacher = asyncHandler(async (req,res) => {
@@ -14,6 +14,9 @@ const createTeacher = asyncHandler(async (req,res) => {
 
 const getAllTeachers = asyncHandler(async (req,res) => {
     const teachers = await TeacherService.getAllTeachers();
+    if(!teachers){
+        return errorResponse(res,404,"Teachers not found")
+    }
     successResponse(res,200,"Teachers fetched successfully",teachers)
 })
 
@@ -27,16 +30,22 @@ const getTeacherById = asyncHandler(async (req,res) => {
 })
 
 const updateTeacher = asyncHandler(async (req,res) => {
-    const id = parseInt(req.params.id, 10);
-    const {name,gender} = req.body;
-    const data = {name,gender}
+    const id = parseInt(req.params.id, 10); 
+    const {name,gender,subject} = req.body;
+    const data = {name,gender,subject}
     const teacher = await TeacherService.updateTeacher(id,data);
+    if(!teacher){
+        return errorResponse(res,404,"Teacher not found")
+    }
     successResponse(res,200,"Teacher updated successfully",teacher)
 })
 
 const deleteTeacher = asyncHandler(async (req,res) => {
     const id = parseInt(req.params.id, 10);
-    await TeacherService.deleteTeacher(id);
+    const teacher = await TeacherService.deleteTeacher(id);
+    if(!teacher){
+        return errorResponse(res,404,"Teacher not found")
+    }
     successResponse(res,200,"Teacher deleted successfully")
 })
 

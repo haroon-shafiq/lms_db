@@ -1,5 +1,5 @@
 import * as ClassService from "../services/classes.service.js";
-import asyncHandler from "../middlewares/asyncHandler.js";
+import asyncHandler from "../../utils/asyncHandler.js";
 import { successResponse, errorResponse } from "../../utils/apiResponse.js";
 const createClass = asyncHandler(async (req,res) => {
     const {name,teacher_id} = req.body;
@@ -14,6 +14,9 @@ const createClass = asyncHandler(async (req,res) => {
 
 const getAllClasses = asyncHandler(async (req,res) => {
     const classes = await ClassService.getAllClasses();
+    if(!classes){
+        return errorResponse(res,404,"Classes not found")
+    }
     successResponse(res,200,"Classes fetched successfully",classes)
 })
 
@@ -40,12 +43,18 @@ const updateClass = asyncHandler(async (req,res) => {
     const {name,teacherId} = req.body;
     const data = {name,teacherId}
     const classData = await ClassService.updateClass(id,data);
+    if(!classData){
+        return errorResponse(res,400,"Class not updated")
+    }
     successResponse(res,200,"Class updated successfully",classData)
 })
 
 const deleteClass = asyncHandler(async (req,res) => {
     const id = parseInt(req.params.id, 10);
-    await ClassService.deleteClass(id);
+    const classData = await ClassService.deleteClass(id);
+    if(!classData){
+        return errorResponse(res,400,"Class not deleted")
+    }
     successResponse(res,200,"Class deleted successfully")
 })
 export {createClass,getAllClasses,getClassTeacher,getClassById,updateClass,deleteClass}
