@@ -18,7 +18,6 @@ model Student {
   name String 
   email String @unique
   gender String 
-  student_teacher StudentTeacher[]
   enrollment Enrollment[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -32,7 +31,6 @@ model Teacher{
   gender String 
   subject String 
   classes Class[]
-  student_teacher StudentTeacher[]
   teaching Teaching[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -67,15 +65,15 @@ model Enrollment {
   @@unique([student_id, course_id])
 }
 
-model StudentTeacher {
-  id Int @id @default(autoincrement()) 
-  Student Student @relation(fields: [student_id], references: [id]) 
-  student_id Int 
-  Teacher Teacher @relation(fields: [teacher_id], references: [id])
-  teacher_id Int
-  assignedAt DateTime @default(now())
-  @@unique([student_id, teacher_id])
-}
+// model StudentTeacher {
+//   id Int @id @default(autoincrement()) 
+//   Student Student @relation(fields: [student_id], references: [id]) 
+//   student_id Int 
+//   Teacher Teacher @relation(fields: [teacher_id], references: [id])
+//   teacher_id Int
+//   assignedAt DateTime @default(now())
+//   @@unique([student_id, teacher_id])
+// }
 
 model Teaching {
   id Int @id @default(autoincrement()) 
